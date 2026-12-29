@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# No secrets and no cloud: the cluster is a container on the machine of the job.
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Unit tests
+        run: go test -race ./...
+      - name: Fuzz the parser of the reports
+        run: go test -run '^$' -fuzz FuzzParse -fuzztime 20s ./internal/report
+      - uses: golangci/golangci-lint-action@v10
+        with:
+          version: v2.16.0
+
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+      - run: make tf-check
+
+  # Every job makes its cluster with "terraform apply" and removes it with "terraform destroy".
+  kind:
+    needs: [go, terraform]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [e2e, demo]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Install kind
+        run: go install sigs.k8s.io/kind@v0.33.0
+      - name: Make the cluster
+        run: make up load
+      - name: Run
+        shell: bash
+        run: make ${{ matrix.target }} DEMO_PARALLEL=3 | tee run.log
+      - name: Summary
+        if: always() && matrix.target == 'demo'
+        run: grep -E '^(\||verdicts|reasons|DIFFERENT|[0-9]+ of )' run.log >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.target == 'demo'
+        with:
+          name: demo
+          path: out/demo
+      - name: What the cluster says
+        if: failure()
+        run: |
+          kubectl --kubeconfig infra/kubeconfig get pods -A || true
+          kubectl --kubeconfig infra/kubeconfig get events -n evals --sort-by=.lastTimestamp | tail -40 || true
+      - name: Remove the cluster
+        if: always()
+        run: |
+          make down
+          test -z "$(docker ps -aq --filter label=io.x-k8s.kind.cluster)"
