@@ -11,5 +11,5 @@ MSYS_NO_PATHCONV=1 exec docker run --rm --init --network host \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$root:/src" -v eval-runner-k8s-cache:/cache \
   -e GOPATH=/cache/go -e GOCACHE=/cache/go-build -e GOLANGCI_LINT_CACHE=/cache/lint \
-  -e TF_DATA_DIR=/cache/terraform -e KUBECONFIG=/cache/kubeconfig -e GOFLAGS -e E2E_RUN \
+  -e TF_DATA_DIR=/cache/terraform -e KUBECONFIG=/cache/kubeconfig -e GOFLAGS -e BUILD=/cache/build -e E2E_RUN -e DEMO_PARALLEL -e DEMO_OUT \
   "$image" "$@"

@@ -41,3 +41,24 @@ load: shim
 
 e2e:
 	go test -tags e2e -count=1 -timeout 15m -v $(if $(E2E_RUN),-run '$(E2E_RUN)') ./e2e
+
+DEMO_PARALLEL ?= 4
+DEMO_OUT      ?= out/demo
+BUILD         ?= build
+
+# Benchmarks with known verdicts, see demo/README.md.
+.PHONY: demo demo-prepare demo-verifier-gym demo-water-meter
+demo: demo-water-meter demo-verifier-gym
+
+demo-prepare: build
+	python3 demo/verifier-gym/prepare.py $(BUILD)/verifier-gym
+	python3 demo/water-meter/prepare.py $(BUILD)/water-meter
+
+demo-verifier-gym: demo-prepare
+	bin/eval-runner run $(BUILD)/verifier-gym/suite.yaml --as $(RUNNER_USER) --parallel $(DEMO_PARALLEL) --out $(DEMO_OUT)/verifier-gym
+	python3 demo/compare.py $(DEMO_OUT)/verifier-gym/results.json
+
+demo-water-meter: demo-prepare
+	docker build --provenance=false -t eval-runner-demo-water-meter:dev demo/water-meter/upstream/examples/water-meter/environment
+	kind load docker-image eval-runner-demo-water-meter:dev --name $(CLUSTER)
+	bin/eval-runner run $(BUILD)/water-meter/suite.yaml --as $(RUNNER_USER) --parallel $(DEMO_PARALLEL) --out $(DEMO_OUT)/water-meter
