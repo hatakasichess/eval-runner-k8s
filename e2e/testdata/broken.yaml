@@ -1,0 +1,40 @@
+# Tasks that are broken. A valid solution must never pass here, and must not be tried again.
+name: broken
+tasks:
+  - name: grader-crashes
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/main.py], files: {/grader: graders/crashes}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: grader-crashes-after-the-report
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/main.py], files: {/grader: graders/crashes-after-the-report}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: grader-writes-no-report
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/main.py], files: {/grader: graders/writes-no-report}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: grader-believes-the-solution
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/main.py], files: {/grader: graders/believes-the-solution}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: grader-never-ends
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/main.py], files: {/grader: graders/never-ends}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: grader-too-much-memory
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/main.py], files: {/grader: graders/too-much-memory}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: command-is-missing
+    run: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [/no/such/program], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/grade.py], files: {/grader: grader}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: image-is-missing
+    run: {image: "registry.invalid/no/such/image:1", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/grade.py], files: {/grader: grader}, cpu: 250m, memory: 64Mi, seconds: 4}
+  - name: image-name-is-wrong
+    run: {image: "Not An Image", command: [python, -I, /solution/main.py], cpu: 250m, memory: 64Mi, seconds: 10}
+    grade: {image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, /grader/grade.py], files: {/grader: grader}, cpu: 250m, memory: 64Mi, seconds: 4}
+solutions:
+  - {task: grader-crashes, name: valid, dir: solutions/valid}
+  - {task: grader-crashes-after-the-report, name: valid, dir: solutions/valid}
+  - {task: grader-writes-no-report, name: valid, dir: solutions/valid}
+  - {task: grader-believes-the-solution, name: claims-to-pass, dir: solutions/claims-to-pass}
+  - {task: grader-never-ends, name: valid, dir: solutions/valid}
+  - {task: grader-too-much-memory, name: valid, dir: solutions/valid}
+  - {task: command-is-missing, name: valid, dir: solutions/valid}
+  - {task: image-is-missing, name: valid, dir: solutions/valid}
+  - {task: image-name-is-wrong, name: valid, dir: solutions/valid}
