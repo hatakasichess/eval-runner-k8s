@@ -1,0 +1,18 @@
+# Build output and caches
+/bin/
+/build/
+*.exe
+__pycache__/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+kubeconfig*
+
+# Output of local runs. Recorded runs are in results/
+/out/
+.env
+.env.*
+private/
