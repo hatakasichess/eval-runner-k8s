@@ -14,7 +14,7 @@ func example() *File {
 	return &File{Schema: Schema, Planned: 5, Attempts: []Attempt{
 		{Task: "t", Solution: "good", Attempt: 1, Verdict: "pass", Reason: "ok", Expect: "pass", AsExpected: yes(true), Tries: make([]Try, 2)},
 		{Task: "t", Solution: "good", Attempt: 2, Verdict: "pass", Reason: "ok", Expect: "pass", AsExpected: yes(true), Tries: make([]Try, 1)},
-		{Task: "t", Solution: "bad", Attempt: 1, Verdict: "pass", Reason: "ok", Detail: "a|b", Expect: "fail", AsExpected: yes(false)},
+		{Task: "t", Solution: "bad", Attempt: 1, Verdict: "pass", Reason: "ok", Detail: "a|b", Expect: "fail", ExpectReason: "wrong-answer", AsExpected: yes(false)},
 		{Task: "t", Solution: "new", Attempt: 1, Verdict: "error", Reason: "grader-crashed"},
 	}}
 }
@@ -30,7 +30,7 @@ func TestSummaryAndTable(t *testing.T) {
 	f.Table(&out)
 	for _, line := range []string{
 		"| t | good | 2 of 2 pass | ok | yes | 0.0 |",
-		`| t | bad | pass | ok (a\|b) | NO, should fail | 0.0 |`,
+		`| t | bad | pass | ok (a\|b) | NO, should fail, wrong-answer | 0.0 |`,
 		"| t | new | error | grader-crashed | - | 0.0 |",
 		"4 of 5 attempts: 3 pass, 0 fail, 1 error. 1 unexpected, 1 retried.",
 		"interrupted",

@@ -145,7 +145,7 @@ func (r *Runner) attempt(ctx context.Context, item Item) *results.Attempt {
 	started := time.Now()
 	attempt := &results.Attempt{
 		Task: item.task.Name, Solution: item.solution.Name, Attempt: item.attempt,
-		Expect: item.solution.Expect, InputSHA256: item.inputDigest,
+		Expect: item.solution.Expect, ExpectReason: item.solution.ExpectReason, InputSHA256: item.inputDigest,
 	}
 	backoff := r.Backoff
 	for number := 1; ; number++ {

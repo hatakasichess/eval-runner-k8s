@@ -47,18 +47,19 @@ type Cluster struct {
 
 // Attempt is one solution, graded once.
 type Attempt struct {
-	Task        string            `json:"task"`
-	Solution    string            `json:"solution"`
-	Attempt     int               `json:"attempt"`
-	Verdict     string            `json:"verdict"`
-	Reason      string            `json:"reason"`
-	Detail      string            `json:"detail,omitempty"`
-	Tests       map[string]string `json:"tests,omitempty"`
-	Expect      string            `json:"expect,omitempty"`
-	AsExpected  *bool             `json:"asExpected,omitempty"` // missing if nothing was expected
-	InputSHA256 string            `json:"inputSha256"`          // of all files that went into the pod
-	Seconds     float64           `json:"seconds"`
-	Tries       []Try             `json:"tries"`
+	Task         string            `json:"task"`
+	Solution     string            `json:"solution"`
+	Attempt      int               `json:"attempt"`
+	Verdict      string            `json:"verdict"`
+	Reason       string            `json:"reason"`
+	Detail       string            `json:"detail,omitempty"`
+	Tests        map[string]string `json:"tests,omitempty"`
+	Expect       string            `json:"expect,omitempty"`
+	ExpectReason string            `json:"expectReason,omitempty"`
+	AsExpected   *bool             `json:"asExpected,omitempty"` // missing if nothing was expected
+	InputSHA256  string            `json:"inputSha256"`          // of all files that went into the pod
+	Seconds      float64           `json:"seconds"`
+	Tries        []Try             `json:"tries"`
 }
 
 // Try is one pod. An attempt has more than one only after a problem of the infrastructure.
@@ -170,6 +171,9 @@ func (f *File) Table(w io.Writer) {
 		r := index[key]
 		if r == nil {
 			r = &row{task: a.Task, solution: a.Solution, expect: a.Expect}
+			if a.ExpectReason != "" {
+				r.expect += ", " + a.ExpectReason
+			}
 			index[key] = r
 			rows = append(rows, r)
 		}
