@@ -130,7 +130,7 @@ public example with one correct and five wrong or missing solutions. Their verif
 | Benchmark | Same verdict as recorded | Errors | Time in CI |
 |---|---|---|---|
 | verifier-gym | 90 of 90 | 0 | 3.4 minutes, 3 at the same time |
-| water-meter (sync-order-bench) | 6 of 6 | 0 | 15 seconds |
+| water-meter (sync-order-bench) | 6 of 6 | 0 | 11 seconds, 3 at the same time |
 
 For the 45 hardened verdicts the reason and the number of wrong cases are the same too. The main task of
 sync-order-bench is private and was not run.
