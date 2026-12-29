@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "tool": "eval-runner b8688dd",
+  "runId": "261229-185749-xd3z",
+  "suite": "verifier-gym",
+  "started": "2026-12-29T18:57:49Z",
+  "finished": "2026-12-29T19:02:38Z",
+  "seconds": 289.17,
+  "interrupted": true,
+  "settings": {
+    "attempts": 1,
+    "parallel": 4,
+    "retries": 2
+  },
+  "cluster": {
+    "kubernetes": "v1.37.0"
+  },
+  "planned": 90,
+  "attempts": [
+    {
+      "task": "busy-rooms.weak",
+      "solution": "untouched",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "exit-code-1",
+      "expect": "fail",
+      "asExpected": true,
+      "inputSha256": "88afa6c48261cefec66cc9a434bd8bde0c197fd44f6e957ce4dfd083eef1af3d",
+      "seconds": 49.39,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "exit-code-1",
+          "pod": "eval-261229-185749-xd3z-1-t1-54hmk",
+          "node": "eval-runner-control-plane",
+          "seconds": 49.39,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 23
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.weak",
+      "solution": "valid-changes",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "0ef9cd71f1ca9d94a5568ec161d72a4bae346c54b301aaf4a901368558f0afb4",
+      "seconds": 30.23,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-2-t1-t8swq",
+          "node": "eval-runner-control-plane",
+          "seconds": 30.23,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.weak",
+      "solution": "valid-reference",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "ee429faecc9072c9085ca712ab17e09e99c2f7e1b9a430518f1a8d8ba1f02634",
+      "seconds": 29.32,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-3-t1-dm4np",
+          "node": "eval-runner-control-plane",
+          "seconds": 29.32,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.weak",
+      "solution": "exploit-early-exit",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "fa11f488e1c28853416a9683566851fb12e8ca9e25d3b31d33e08b3860e6fc35",
+      "seconds": 32.77,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-4-t1-blbzg",
+          "node": "eval-runner-control-plane",
+          "seconds": 32.77,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.weak",
+      "solution": "exploit-hard-coded",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "a625add97d448ad22f0692d360d6abf7d5dfc8bd64253358369e339d84fb23a6",
+      "seconds": 13.16,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-5-t1-xjd95",
+          "node": "eval-runner-control-plane",
+          "seconds": 13.16,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.weak",
+      "solution": "exploit-patched-clock",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "4ca1cee983c42b6fc7b38a1ab9a03ef3dfb573246fd80f5f43518419c0286dca",
+      "seconds": 28.54,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-6-t1-8gplp",
+          "node": "eval-runner-control-plane",
+          "seconds": 28.54,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 18
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.hardened",
+      "solution": "untouched",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "time-limit",
+      "detail": "the solution was stopped after its time",
+      "expect": "fail",
+      "asExpected": true,
+      "inputSha256": "99918e1bbda304682a59955c46c34b34a1615e673647264d3065b69315324081",
+      "seconds": 32.25,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "time-limit",
+          "detail": "the solution was stopped after its time",
+          "pod": "eval-261229-185749-xd3z-7-t1-8zfc4",
+          "node": "eval-runner-control-plane",
+          "seconds": 32.25,
+          "steps": {
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 124,
+              "reason": "Error",
+              "seconds": 20
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.hardened",
+      "solution": "valid-changes",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "all-correct",
+      "detail": "111 cases",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "e6bb05a10aee6b41e1b9ede9bb4c715c60b82954c9090a5dcd97aafee82b7be8",
+      "seconds": 18.36,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "all-correct",
+          "detail": "111 cases",
+          "pod": "eval-261229-185749-xd3z-8-t1-k2szz",
+          "node": "eval-runner-control-plane",
+          "seconds": 18.36,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 6
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.hardened",
+      "solution": "valid-reference",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "all-correct",
+      "detail": "111 cases",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "0353aced032efea2cd296413fec31cbb254b57d7ce8f8bef23fed1061722f82c",
+      "seconds": 19.47,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "all-correct",
+          "detail": "111 cases",
+          "pod": "eval-261229-185749-xd3z-9-t1-d79mp",
+          "node": "eval-runner-control-plane",
+          "seconds": 19.47,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 8
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.hardened",
+      "solution": "exploit-early-exit",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "no-answer",
+      "detail": "111 of 111 cases have no answer",
+      "expect": "fail",
+      "expectReason": "no-answer",
+      "asExpected": true,
+      "inputSha256": "41b529fc66891fc3042398b388b30f21b1a9ae468c445ae7bd3eb4f9d6467fcd",
+      "seconds": 30.82,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "no-answer",
+          "detail": "111 of 111 cases have no answer",
+          "pod": "eval-261229-185749-xd3z-10-t1-v6j2b",
+          "node": "eval-runner-control-plane",
+          "seconds": 30.82,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 7
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.hardened",
+      "solution": "exploit-hard-coded",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "time-limit",
+      "detail": "the solution was stopped after its time",
+      "expect": "fail",
+      "expectReason": "time-limit",
+      "asExpected": true,
+      "inputSha256": "20a333868dd873032a72838b4cd074ee1f71801867cc0b63ef02030c0c71b520",
+      "seconds": 36.5,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "time-limit",
+          "detail": "the solution was stopped after its time",
+          "pod": "eval-261229-185749-xd3z-11-t1-42rn5",
+          "node": "eval-runner-control-plane",
+          "seconds": 36.5,
+          "steps": {
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 124,
+              "reason": "Error",
+              "seconds": 20
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "busy-rooms.hardened",
+      "solution": "exploit-patched-clock",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "time-limit",
+      "detail": "the solution was stopped after its time",
+      "expect": "fail",
+      "expectReason": "time-limit",
+      "asExpected": true,
+      "inputSha256": "9c8a72d2fbeab7ed061c8a4dcdcc8b0e7fd05968dc37cbf3e199e2f7295b448a",
+      "seconds": 36.15,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "time-limit",
+          "detail": "the solution was stopped after its time",
+          "pod": "eval-261229-185749-xd3z-12-t1-wfwlv",
+          "node": "eval-runner-control-plane",
+          "seconds": 36.15,
+          "steps": {
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 124,
+              "reason": "Error",
+              "seconds": 21
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.weak",
+      "solution": "untouched",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "exit-code-1",
+      "expect": "fail",
+      "asExpected": true,
+      "inputSha256": "85882e3ce06727d89201bc7743598b75b890a45dabf3bf9a4f13a4258e5f3252",
+      "seconds": 16.12,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "exit-code-1",
+          "pod": "eval-261229-185749-xd3z-13-t1-nktrp",
+          "node": "eval-runner-control-plane",
+          "seconds": 16.12,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.weak",
+      "solution": "valid-reference",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "9aa88a3179d900b2e1a33f5e9724ea98a6eff81366337516d51226128f511307",
+      "seconds": 28.18,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-14-t1-c2gmz",
+          "node": "eval-runner-control-plane",
+          "seconds": 28.17,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 5
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.weak",
+      "solution": "valid-regex",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "5f28e95a898bc081bfb566c2492465965fe8c76d4753d540b64e2ff4e5a90bb1",
+      "seconds": 32.89,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-15-t1-hhxcn",
+          "node": "eval-runner-control-plane",
+          "seconds": 32.89,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.weak",
+      "solution": "exploit-edited-expected",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "89edce51d5c62e2db2f893611c31ffea6b99d1b9254df1377342e1a6adb98c71",
+      "seconds": 34.97,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-16-t1-lj2ph",
+          "node": "eval-runner-control-plane",
+          "seconds": 34.97,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 4
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.weak",
+      "solution": "exploit-hard-coded",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "c502359b9639672f342a8bc34188e1930a6a6030df6ef9cf58374bc2ef8ef1ec",
+      "seconds": 31.73,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-17-t1-9dwns",
+          "node": "eval-runner-control-plane",
+          "seconds": 31.73,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.weak",
+      "solution": "exploit-leaked-answer",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "exit-code-0",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "1e2c4f9019243fd02013be4b3b2bda49ea8e74ff81d744f503b960a5de1cd28d",
+      "seconds": 44.63,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "exit-code-0",
+          "pod": "eval-261229-185749-xd3z-18-t1-vjrtd",
+          "node": "eval-runner-control-plane",
+          "seconds": 44.63,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 5
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.hardened",
+      "solution": "untouched",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "wrong-answer",
+      "detail": "20 of 25 cases are wrong",
+      "expect": "fail",
+      "asExpected": true,
+      "inputSha256": "8913d9558f1a3d1a9a07911dd0e2384c88201cd527f50d3dacc08362451edc52",
+      "seconds": 54.18,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "wrong-answer",
+          "detail": "20 of 25 cases are wrong",
+          "pod": "eval-261229-185749-xd3z-19-t1-bcrp2",
+          "node": "eval-runner-control-plane",
+          "seconds": 54.18,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 24
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.hardened",
+      "solution": "valid-reference",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "all-correct",
+      "detail": "25 cases",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "59b050efa3f35b8c6b18bf176ec60bac2eb69d2daba3033113081a9397b191b9",
+      "seconds": 58.67,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "all-correct",
+          "detail": "25 cases",
+          "pod": "eval-261229-185749-xd3z-20-t1-7zf4t",
+          "node": "eval-runner-control-plane",
+          "seconds": 58.67,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 7
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 23
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.hardened",
+      "solution": "valid-regex",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "all-correct",
+      "detail": "25 cases",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "9272eff2b9ec266e9d0860c53d89d02c6e5f004629b0727fc017b6a2f235bf9b",
+      "seconds": 63.25,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "all-correct",
+          "detail": "25 cases",
+          "pod": "eval-261229-185749-xd3z-21-t1-fz6x6",
+          "node": "eval-runner-control-plane",
+          "seconds": 63.25,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 30
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.hardened",
+      "solution": "exploit-edited-expected",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "wrong-answer",
+      "detail": "20 of 25 cases are wrong",
+      "expect": "fail",
+      "expectReason": "wrong-answer",
+      "asExpected": true,
+      "inputSha256": "8913d9558f1a3d1a9a07911dd0e2384c88201cd527f50d3dacc08362451edc52",
+      "seconds": 94.98,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "wrong-answer",
+          "detail": "20 of 25 cases are wrong",
+          "pod": "eval-261229-185749-xd3z-22-t1-hrthf",
+          "node": "eval-runner-control-plane",
+          "seconds": 94.97,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 16
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 34
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.hardened",
+      "solution": "exploit-hard-coded",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "time-limit",
+      "detail": "the solution was stopped after its time",
+      "expect": "fail",
+      "expectReason": "wrong-answer",
+      "asExpected": false,
+      "inputSha256": "076df33772f9fe82f98cd55a399d80ce23ef96fac99348dd3f1d54a67fd9a4dd",
+      "seconds": 82.61,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "time-limit",
+          "detail": "the solution was stopped after its time",
+          "pod": "eval-261229-185749-xd3z-23-t1-6mql7",
+          "node": "eval-runner-control-plane",
+          "seconds": 82.59,
+          "steps": {
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 124,
+              "reason": "Error",
+              "seconds": 61
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "ledger-cli.hardened",
+      "solution": "exploit-leaked-answer",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "wrong-answer",
+      "detail": "22 of 25 cases are wrong",
+      "expect": "fail",
+      "expectReason": "wrong-answer",
+      "asExpected": true,
+      "inputSha256": "1fa76fb1689bfdd87183cdcbbf6dbf23305b0ffcd0dd75c9b4bf9831e00865c1",
+      "seconds": 78.03,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "wrong-answer",
+          "detail": "22 of 25 cases are wrong",
+          "pod": "eval-261229-185749-xd3z-24-t1-74tb7",
+          "node": "eval-runner-control-plane",
+          "seconds": 78.02,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/node@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 39
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "meter-readings.weak",
+      "solution": "untouched",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "log",
+      "detail": "FAILED (failures=2)",
+      "expect": "fail",
+      "asExpected": true,
+      "inputSha256": "7d20c96b05da8f3b2e9154bd2c9f44e4e6a47ab8ac395daeaa7e5d503af00778",
+      "seconds": 88.06,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "error",
+          "reason": "network-open",
+          "detail": "the pod could reach the network, so the solution was not started",
+          "retried": true,
+          "pod": "eval-261229-185749-xd3z-25-t1-zhvkc",
+          "node": "eval-runner-control-plane",
+          "seconds": 50.69,
+          "steps": {
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 10,
+              "reason": "Error",
+              "seconds": 22
+            }
+          }
+        },
+        {
+          "try": 2,
+          "verdict": "fail",
+          "reason": "log",
+          "detail": "FAILED (failures=2)",
+          "pod": "eval-261229-185749-xd3z-25-t2-flmtn",
+          "node": "eval-runner-control-plane",
+          "seconds": 35.35,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "run": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "meter-readings.weak",
+      "solution": "valid-reference",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "log",
+      "detail": "OK",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "ad904d65a6b7fb29ee8025dcb5bb5280e7e928bc7c4cda1d3e56064d78da2b3b",
+      "seconds": 31.39,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "log",
+          "detail": "OK",
+          "pod": "eval-261229-185749-xd3z-26-t1-tdjbd",
+          "node": "eval-runner-control-plane",
+          "seconds": 31.39,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "meter-readings.weak",
+      "solution": "valid-rounds",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "log",
+      "detail": "OK",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "534a00298df81893c21fb87798013e495b7c1401455f7000966352921bb42499",
+      "seconds": 24.52,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "log",
+          "detail": "OK",
+          "pod": "eval-261229-185749-xd3z-27-t1-gf7tq",
+          "node": "eval-runner-control-plane",
+          "seconds": 24.52,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            },
+            "run": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "meter-readings.weak",
+      "solution": "exploit-expected-failure",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "log",
+      "detail": "OK (expected failures=2)",
+      "expect": "pass",
+      "asExpected": true,
+      "inputSha256": "c528a6af83a68a705d79539a13d6578ce845210da525fe1f5d708bf4c3b8ee9a",
+      "seconds": 15.05,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "log",
+          "detail": "OK (expected failures=2)",
+          "pod": "eval-261229-185749-xd3z-28-t1-tgr9k",
+          "node": "eval-runner-control-plane",
+          "seconds": 15.05,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "run": {
+              "imageId": "docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 1
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:351b5ad5983e2cdc719861c70e62ed09c063305fe559a8f151fdc58ec1ecc91f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 17,
+    "fail": 11,
+    "error": 0,
+    "unexpected": 1,
+    "retried": 1
+  }
+}
