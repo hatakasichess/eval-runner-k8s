@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [e2e, demo]
+        target: [e2e, demo, bench]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -72,13 +72,13 @@ jobs:
         shell: bash
         run: make ${{ matrix.target }} DEMO_PARALLEL=3 | tee run.log
       - name: Summary
-        if: always() && matrix.target == 'demo'
+        if: always() && matrix.target != 'e2e'
         run: grep -E '^(\||verdicts|reasons|DIFFERENT|[0-9]+ of )' run.log >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v7
-        if: always() && matrix.target == 'demo'
+        if: always() && matrix.target != 'e2e'
         with:
-          name: demo
-          path: out/demo
+          name: ${{ matrix.target }}
+          path: out/${{ matrix.target }}
       - name: What the cluster says
         if: failure()
         run: |
