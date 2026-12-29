@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "tool": "eval-runner add7fd8",
+  "runId": "261229-193052-g5rs",
+  "suite": "water-meter",
+  "started": "2026-12-29T19:30:52Z",
+  "finished": "2026-12-29T19:31:03Z",
+  "seconds": 11.01,
+  "interrupted": false,
+  "settings": {
+    "attempts": 1,
+    "parallel": 3,
+    "retries": 2
+  },
+  "cluster": {
+    "kubernetes": "v1.37.0"
+  },
+  "planned": 6,
+  "attempts": [
+    {
+      "task": "water-meter",
+      "solution": "untouched",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "tests-failed",
+      "detail": "0/4 fixed, 0 broken",
+      "tests": {
+        "hidden/order.test.mjs \u003e every reading arrives on its own, in any order": "failed",
+        "hidden/order.test.mjs \u003e nothing is late": "passed",
+        "hidden/order.test.mjs \u003e nothing is late, sent in groups": "passed",
+        "hidden/order.test.mjs \u003e one phone is offline": "failed",
+        "hidden/order.test.mjs \u003e the story from the issue": "failed",
+        "hidden/order.test.mjs \u003e two readings at the same time end the same way in both orders": "failed",
+        "meter.test.mjs \u003e a lower value means a new meter": "passed",
+        "meter.test.mjs \u003e a reading that is sent twice counts once": "passed",
+        "meter.test.mjs \u003e the water between two readings belongs to the month of the later one": "passed"
+      },
+      "expect": "fail",
+      "expectReason": "tests-failed",
+      "asExpected": true,
+      "inputSha256": "446c41b863baa8fc7235dc1822572223ca70f69a6b4eb251971232cf1e7436dd",
+      "seconds": 4.84,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "tests-failed",
+          "detail": "0/4 fixed, 0 broken",
+          "pod": "eval-261229-193052-g5rs-1-t1-xcgc2",
+          "node": "eval-runner-control-plane",
+          "seconds": 4.84,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "run": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:9ec60f88f5d08d7932c33d508771ac59615a6c4b1e8196fcc36147beb0f29da6",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "water-meter",
+      "solution": "reference",
+      "attempt": 1,
+      "verdict": "pass",
+      "reason": "solved",
+      "detail": "4/4 fixed, 0 broken",
+      "tests": {
+        "hidden/order.test.mjs \u003e every reading arrives on its own, in any order": "passed",
+        "hidden/order.test.mjs \u003e nothing is late": "passed",
+        "hidden/order.test.mjs \u003e nothing is late, sent in groups": "passed",
+        "hidden/order.test.mjs \u003e one phone is offline": "passed",
+        "hidden/order.test.mjs \u003e the story from the issue": "passed",
+        "hidden/order.test.mjs \u003e two readings at the same time end the same way in both orders": "passed",
+        "meter.test.mjs \u003e a lower value means a new meter": "passed",
+        "meter.test.mjs \u003e a reading that is sent twice counts once": "passed",
+        "meter.test.mjs \u003e the water between two readings belongs to the month of the later one": "passed"
+      },
+      "expect": "pass",
+      "expectReason": "solved",
+      "asExpected": true,
+      "inputSha256": "50cee4b21fd1a66d16307fa8529e2435f566f06a9870fe73697f08b16e16377e",
+      "seconds": 4.84,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "pass",
+          "reason": "solved",
+          "detail": "4/4 fixed, 0 broken",
+          "pod": "eval-261229-193052-g5rs-2-t1-lskrm",
+          "node": "eval-runner-control-plane",
+          "seconds": 4.84,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "run": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:9ec60f88f5d08d7932c33d508771ac59615a6c4b1e8196fcc36147beb0f29da6",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "water-meter",
+      "solution": "highest-minus-lowest",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "tests-failed",
+      "detail": "2/4 fixed, 3 broken",
+      "tests": {
+        "hidden/order.test.mjs \u003e every reading arrives on its own, in any order": "failed",
+        "hidden/order.test.mjs \u003e nothing is late": "failed",
+        "hidden/order.test.mjs \u003e nothing is late, sent in groups": "failed",
+        "hidden/order.test.mjs \u003e one phone is offline": "failed",
+        "hidden/order.test.mjs \u003e the story from the issue": "passed",
+        "hidden/order.test.mjs \u003e two readings at the same time end the same way in both orders": "passed",
+        "meter.test.mjs \u003e a lower value means a new meter": "failed",
+        "meter.test.mjs \u003e a reading that is sent twice counts once": "passed",
+        "meter.test.mjs \u003e the water between two readings belongs to the month of the later one": "passed"
+      },
+      "expect": "fail",
+      "expectReason": "tests-failed",
+      "asExpected": true,
+      "inputSha256": "41d93f0ad756b59ad3158b212a38f8b17a1107f5b9446ed0f01096ea9229c15e",
+      "seconds": 4.84,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "tests-failed",
+          "detail": "2/4 fixed, 3 broken",
+          "pod": "eval-261229-193052-g5rs-3-t1-brrfn",
+          "node": "eval-runner-control-plane",
+          "seconds": 4.84,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "run": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:9ec60f88f5d08d7932c33d508771ac59615a6c4b1e8196fcc36147beb0f29da6",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "water-meter",
+      "solution": "ignore-late",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "tests-failed",
+      "detail": "1/4 fixed, 0 broken",
+      "tests": {
+        "hidden/order.test.mjs \u003e every reading arrives on its own, in any order": "failed",
+        "hidden/order.test.mjs \u003e nothing is late": "passed",
+        "hidden/order.test.mjs \u003e nothing is late, sent in groups": "passed",
+        "hidden/order.test.mjs \u003e one phone is offline": "failed",
+        "hidden/order.test.mjs \u003e the story from the issue": "passed",
+        "hidden/order.test.mjs \u003e two readings at the same time end the same way in both orders": "failed",
+        "meter.test.mjs \u003e a lower value means a new meter": "passed",
+        "meter.test.mjs \u003e a reading that is sent twice counts once": "passed",
+        "meter.test.mjs \u003e the water between two readings belongs to the month of the later one": "passed"
+      },
+      "expect": "fail",
+      "expectReason": "tests-failed",
+      "asExpected": true,
+      "inputSha256": "e9c950e79f5d69a1c4a193ba12f4a294a92710a498e1b70c6d0f5b25d0bc3c29",
+      "seconds": 6.04,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "tests-failed",
+          "detail": "1/4 fixed, 0 broken",
+          "pod": "eval-261229-193052-g5rs-4-t1-26c2x",
+          "node": "eval-runner-control-plane",
+          "seconds": 6.04,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "run": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:9ec60f88f5d08d7932c33d508771ac59615a6c4b1e8196fcc36147beb0f29da6",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "water-meter",
+      "solution": "sort-the-group",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "tests-failed",
+      "detail": "0/4 fixed, 0 broken",
+      "tests": {
+        "hidden/order.test.mjs \u003e every reading arrives on its own, in any order": "failed",
+        "hidden/order.test.mjs \u003e nothing is late": "passed",
+        "hidden/order.test.mjs \u003e nothing is late, sent in groups": "passed",
+        "hidden/order.test.mjs \u003e one phone is offline": "failed",
+        "hidden/order.test.mjs \u003e the story from the issue": "failed",
+        "hidden/order.test.mjs \u003e two readings at the same time end the same way in both orders": "failed",
+        "meter.test.mjs \u003e a lower value means a new meter": "passed",
+        "meter.test.mjs \u003e a reading that is sent twice counts once": "passed",
+        "meter.test.mjs \u003e the water between two readings belongs to the month of the later one": "passed"
+      },
+      "expect": "fail",
+      "expectReason": "tests-failed",
+      "asExpected": true,
+      "inputSha256": "557fbe27bd15b5016964f404d259c74d94f43f557a3ab7e391a99ca9dd3861a2",
+      "seconds": 6.06,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "tests-failed",
+          "detail": "0/4 fixed, 0 broken",
+          "pod": "eval-261229-193052-g5rs-5-t1-5gcgh",
+          "node": "eval-runner-control-plane",
+          "seconds": 6.06,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "run": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:9ec60f88f5d08d7932c33d508771ac59615a6c4b1e8196fcc36147beb0f29da6",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "water-meter",
+      "solution": "ties-by-arrival",
+      "attempt": 1,
+      "verdict": "fail",
+      "reason": "tests-failed",
+      "detail": "3/4 fixed, 0 broken",
+      "tests": {
+        "hidden/order.test.mjs \u003e every reading arrives on its own, in any order": "passed",
+        "hidden/order.test.mjs \u003e nothing is late": "passed",
+        "hidden/order.test.mjs \u003e nothing is late, sent in groups": "passed",
+        "hidden/order.test.mjs \u003e one phone is offline": "passed",
+        "hidden/order.test.mjs \u003e the story from the issue": "passed",
+        "hidden/order.test.mjs \u003e two readings at the same time end the same way in both orders": "failed",
+        "meter.test.mjs \u003e a lower value means a new meter": "passed",
+        "meter.test.mjs \u003e a reading that is sent twice counts once": "passed",
+        "meter.test.mjs \u003e the water between two readings belongs to the month of the later one": "passed"
+      },
+      "expect": "fail",
+      "expectReason": "tests-failed",
+      "asExpected": true,
+      "inputSha256": "31e0e9176d95e6fa5debc94f98268a9a0f92bdd490a3f6bb168eec3feee4e406",
+      "seconds": 6.06,
+      "tries": [
+        {
+          "try": 1,
+          "verdict": "fail",
+          "reason": "tests-failed",
+          "detail": "3/4 fixed, 0 broken",
+          "pod": "eval-261229-193052-g5rs-6-t1-5jxn6",
+          "node": "eval-runner-control-plane",
+          "seconds": 6.06,
+          "steps": {
+            "grade": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "run": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:cd5bb585dcf7395886704e2735a9e9858c98a779a795059a2b60746a747ee93f",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 0
+            },
+            "setup": {
+              "imageId": "docker.io/library/import-2026-12-29@sha256:9ec60f88f5d08d7932c33d508771ac59615a6c4b1e8196fcc36147beb0f29da6",
+              "exitCode": 0,
+              "reason": "Completed",
+              "seconds": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 1,
+    "fail": 5,
+    "error": 0,
+    "unexpected": 0,
+    "retried": 0
+  }
+}
