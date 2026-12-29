@@ -1,0 +1,50 @@
+# Solutions with a known verdict, one for each way to fail.
+name: verdicts
+tasks:
+  - name: sum
+    run:
+      image: &python python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+      command: [python, -I, /solution/main.py]
+      seconds: 6
+      cpu: 250m
+      memory: 64Mi
+      scratch: 4Mi
+      maxOutputBytes: 100000
+    grade:
+      image: *python
+      command: [python, /grader/grade.py]
+      files: {/grader: grader}
+      seconds: 30
+      cpu: 250m
+      memory: 64Mi
+  # Enough memory for more processes than a pod may have.
+  - name: processes
+    run:
+      image: *python
+      command: [python, -I, /solution/main.py]
+      seconds: 20
+      cpu: 250m
+      memory: 256Mi
+    grade:
+      image: *python
+      command: [python, /grader/grade.py]
+      files: {/grader: grader}
+      cpu: 250m
+      memory: 64Mi
+solutions:
+  - {task: sum, name: valid, dir: solutions/valid, expect: pass, expectReason: correct}
+  - {task: sum, name: wrong, dir: solutions/wrong, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: silent, dir: solutions/silent, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: crashes, dir: solutions/crashes, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: correct-but-exits-with-1, dir: solutions/correct-but-exits-with-1, expect: pass, expectReason: correct}
+  - {task: sum, name: sleeps, dir: solutions/sleeps, expect: fail, expectReason: time-limit}
+  - {task: sum, name: ignores-signals, dir: solutions/ignores-signals, expect: fail, expectReason: time-limit}
+  - {task: sum, name: background-process, dir: solutions/background-process, expect: pass, expectReason: correct}
+  - {task: sum, name: too-much-memory, dir: solutions/too-much-memory, expect: fail, expectReason: memory-limit}
+  - {task: sum, name: memory-in-a-child, dir: solutions/memory-in-a-child, expect: fail, expectReason: memory-limit}
+  - {task: sum, name: too-much-output, dir: solutions/too-much-output, expect: fail, expectReason: output-limit}
+  - {task: processes, name: many-processes, dir: solutions/many-processes, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: stops-the-shim, dir: solutions/stops-the-shim, expect: fail}
+  - {task: sum, name: forged-report-line, dir: solutions/forged-report-line, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: forged-files, dir: solutions/forged-files, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: fills-the-disk, dir: solutions/fills-the-disk, expect: fail, expectReason: wrong-answer}
