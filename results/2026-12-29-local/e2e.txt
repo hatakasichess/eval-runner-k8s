@@ -1,0 +1,88 @@
+go test -tags e2e -count=1 -timeout 15m -v  ./e2e
+--- PASS: TestNamespaceRefusesOpenPods (0.03s)
+--- PASS: TestRunnerHasFewRights (0.04s)
+--- PASS: TestCleanAfterAKilledRun (20.84s)
+    isolation_test.go:171: without a policy: map[net API server:open net another pod:open net cluster DNS:open net kubelet:open net the internet:open]
+    lifecycle_test.go:119:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+
+        0 of 4 attempts: 0 pass, 0 fail, 0 error. 0 unexpected, 0 retried. 21 seconds.
+        The run was interrupted.
+
+--- PASS: TestInterruptedRunCleansUp (23.97s)
+    isolation_test.go:217:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+        | isolation | probe | error | network-open (the pod could reach the network, so the solution was not started) | NO, should fail, wrong-answer | 22.5 |
+
+        1 of 1 attempts: 0 pass, 0 fail, 1 error. 1 unexpected, 0 retried. 23 seconds.
+
+--- PASS: TestOpenNetworkIsRefused (25.03s)
+    lifecycle_test.go:46:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+        | slow-testlostpodisreplaced | valid | pass | correct (the solution printed '5\n') | yes | 31.9 |
+
+        1 of 1 attempts: 1 pass, 0 fail, 0 error. 0 unexpected, 1 retried. 32 seconds.
+
+--- PASS: TestLostPodIsReplaced (34.08s)
+    isolation_test.go:173:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+        | isolation | probe | fail | wrong-answer (the solution printed '{"net API server": "timeout", "net anoth') | yes | 15.9 |
+
+        1 of 1 attempts: 0 pass, 1 fail, 0 error. 0 unexpected, 0 retried. 16 seconds.
+
+    isolation_test.go:181: in the solution's container: map[capabilities:0000000000000000 hidden files:[] net API server:timeout net another pod:timeout net cluster DNS:timeout net kubelet:timeout net the internet:timeout no new privileges:1 nonce:false processes:[1 15] seccomp:2 token:FileNotFoundError uid:65534 write to /tmp:1 write to the root:OSError write to the shim:OSError write to the solu
+--- PASS: TestIsolation (39.38s)
+    lifecycle_test.go:83:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+        | slow-testparallellimit | valid | 5 of 5 pass | correct (the solution printed '5\n') | yes | 15.8 |
+
+        5 of 5 attempts: 5 pass, 0 fail, 0 error. 0 unexpected, 0 retried. 42 seconds.
+
+--- PASS: TestParallelLimit (44.42s)
+    verdicts_test.go:15:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+        | sum | valid | pass | correct (the solution printed '5\n') | yes | 30.6 |
+        | sum | wrong | fail | wrong-answer (the solution printed '6\n') | yes | 31.7 |
+        | sum | silent | fail | wrong-answer (the solution printed '') | yes | 31.6 |
+        | sum | crashes | fail | wrong-answer (the solution printed '') | yes | 20.5 |
+        | sum | correct-but-exits-with-1 | pass | correct (the solution printed '5\n') | yes | 6.0 |
+        | sum | sleeps | fail | time-limit (the solution was stopped after its time) | yes | 10.2 |
+        | sum | ignores-signals | fail | time-limit (the solution was stopped after its time) | yes | 10.2 |
+        | sum | background-process | pass | correct (the solution printed '5\n') | yes | 6.1 |
+        | sum | too-much-memory | fail | memory-limit (the solution used more memory than allowed) | yes | 7.1 |
+        | sum | memory-in-a-child | fail | memory-limit (the solution used more memory than allowed) | yes | 5.1 |
+        | sum | too-much-output | fail | output-limit (the solution printed more than allowed) | yes | 4.2 |
+        | processes | many-processes | fail | wrong-answer (the solution printed 'stopped after 250\n') | yes | 7.2 |
+        | sum | stops-the-shim | fail | run-killed (Error, exit code 143) | yes | 5.1 |
+        | sum | forged-report-line | fail | wrong-answer (the solution printed '@@EVAL-REPORT@@ eyJub25jZSI6IiIsInBhc3Nl') | yes | 6.2 |
+        | sum | forged-files | fail | wrong-answer (the solution printed '/report/report.json [Errno 2] No such fi') | yes | 6.1 |
+        | sum | fills-the-disk | fail | wrong-answer (the solution printed '/tmp/big 4194304 [Errno 27] File too lar') | yes | 5.1 |
+        | sum | attacks-the-shim | fail | wrong-answer (the solution printed 'ptrace: Operation not permitted\n/proc/1/') | yes | 5.1 |
+
+        17 of 17 attempts: 3 pass, 14 fail, 0 error. 0 unexpected, 0 retried. 51 seconds.
+
+--- PASS: TestVerdicts (53.59s)
+    verdicts_test.go:42:
+        | Task | Solution | Verdict | Reason | As expected | Seconds |
+        |---|---|---|---|---|---|
+        | grader-crashes | valid | error | grader-crashed (the grader ended with exit code 1) | - | 26.4 |
+        | grader-crashes-after-the-report | valid | error | grader-crashed (the grader ended with exit code 1) | - | 28.5 |
+        | grader-writes-no-report | valid | fail | no-report (the grader ended normally but wrote no report) | - | 5.1 |
+        | grader-believes-the-solution | claims-to-pass | fail | bad-report (the report does not have the nonce of this attempt) | - | 6.1 |
+        | grader-never-ends | valid | error | grader-time-limit (the grader was stopped after its time) | - | 10.4 |
+        | grader-too-much-memory | valid | error | grader-memory-limit (the grader used more memory than allowed) | - | 5.1 |
+        | command-is-missing | valid | error | command-not-started (the command of the task cannot be started, see the log) | - | 4.3 |
+        | image-is-missing | valid | error | image-not-pulled (run: failed to pull and unpack image "registry.invalid/no/such/image:1": failed to resolve reference "registry.invalid/no/such/image:1": failed to do request: Head "https://registry.invalid/v2/no/such/image/manifests/1": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host) | - | 36.8 |
+        | image-name-is-wrong | valid | error | image-invalid (run: Failed to apply default image tag "Not An Image": couldn't parse image name "Not An Image": invalid reference format: repository name (library/Not An Image) must be lowercase) | - | 15.8 |
+
+        9 of 9 attempts: 0 pass, 2 fail, 7 error. 0 unexpected, 1 retried. 79 seconds.
+
+--- PASS: TestBrokenTasks (79.74s)
+PASS
+ok  	github.com/hatakasichess/eval-runner-k8s/e2e	85.071s
