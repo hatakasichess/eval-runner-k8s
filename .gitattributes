@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Copies of other repositories: byte for byte, and not part of the statistics of this one.
+demo/*/upstream/** -text linguist-vendored
