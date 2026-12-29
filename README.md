@@ -33,7 +33,8 @@ flowchart LR
    report with a nonce that only this container knows.
 
 A small program, the shim, wraps the commands in the pod. It limits the time of each step and the size of the
-output, and it keeps standard output and standard error apart. Kubernetes can do none of this for one container.
+output, and it keeps standard output and standard error apart. Kubernetes itself limits only the time of a whole
+pod, does not limit the output, and mixes both streams in one log.
 
 There is no controller: a run has a beginning and an end, and nothing has to watch the cluster in between.
 
@@ -116,3 +117,57 @@ bin/eval-runner clean                       # after a run that was killed with S
 `results.json` has every attempt with all its tries, exit codes, times, image digests and a hash of the input. The
 exit code is 0 if every attempt got a verdict and all known verdicts agree, 1 if a verdict differs, 2 if an attempt
 has no verdict, and 130 after an interruption.
+
+## Results
+
+All numbers come from recorded runs in [results/](results). `python results/summary.py` prints them again.
+
+**Known verdicts.** [verifier-gym](https://github.com/hatakasichess/verifier-gym) has 45 submissions, each graded by a
+weak and by a hardened verifier. [sync-order-bench](https://github.com/hatakasichess/sync-order-bench) has a small
+public example with one correct and five wrong or missing solutions. Their verifiers run here unchanged,
+[demo/](demo) shows how.
+
+| Benchmark | Same verdict as recorded | Errors | Time in CI |
+|---|---|---|---|
+| verifier-gym | 90 of 90 | 0 | 3.4 minutes, 3 at the same time |
+| water-meter (sync-order-bench) | 6 of 6 | 0 | 15 seconds |
+
+For the 45 hardened verdicts the reason and the number of wrong cases are the same too. The main task of
+sync-order-bench is private and was not run.
+
+**Failures.** The [end-to-end tests](e2e) run 17 solutions and 9 broken tasks: endless loops, too much memory, too many
+processes, forged reports, crashing graders, a missing image. They also delete a pod, interrupt and kill the
+runner, and count the pods that run at the same time. For the network, the same probe runs twice. Without a policy
+it reaches another pod, the API server, DNS, the kubelet and the internet. In the solution's container all five
+time out. CI repeats this on every push, on a cluster made by `terraform apply` and removed by `terraform destroy`.
+
+**Cost of the runner.** A solution that does nothing takes 5 seconds in CI (median of 12, one at a time): three
+containers start one after the other, and the network check alone waits a second.
+
+**An overloaded computer.** One run was [recorded](results/2026-12-29-overloaded) while other programs kept the load at
+about 40 to 60 on 12 threads, and was stopped after 28 attempts. Two things happened:
+
+- One new pod could still reach the network after 20 seconds, because the network plugin had not caught up. The
+  check in `setup` noticed it, the solution did not start, and the second try was fine.
+- One wrong solution was stopped by the time limit before it could give its wrong answer. The verdict was the
+  same, the reason was not.
+
+## Limits
+
+- Time limits use the clock on the wall. On an overloaded node a slow but correct solution can fail, so choose
+  `--parallel` with care.
+- The runner protects the grader, not its judgement. The 24 exploits of verifier-gym still pass the weak verifiers
+  here, as they should. If hidden tests run in one process with the solution, as in water-meter, the solution can
+  still print a false result.
+- A container is not a virtual machine: the solution shares the kernel with the node. Attacks on the kernel are out
+  of scope.
+- Tested only on kind with one node. Another network plugin may ignore the NetworkPolicy; then every attempt
+  ends with `network-open`, and no solution runs.
+- A lost node, an eviction and a full cluster are covered by unit tests only.
+- The files of one step may have 8 MB after compression. They travel through the API server, in ConfigMaps. Larger
+  ones belong into the image.
+- An interrupted run cannot be continued. Its finished attempts are saved.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The copies in `demo/*/upstream` have the same license.
