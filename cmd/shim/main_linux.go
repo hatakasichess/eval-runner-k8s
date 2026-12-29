@@ -9,6 +9,10 @@ import (
 )
 
 func main() {
+	if err := shim.Protect(); err != nil {
+		fmt.Fprintln(os.Stderr, "shim:", err)
+		os.Exit(1)
+	}
 	steps := map[string]func([]string) int{
 		"setup": func(args []string) int { return shim.Setup(args, os.Stdout) },
 		"run":   func(args []string) int { return shim.Run(args, os.Stdout) },

@@ -28,7 +28,7 @@ func TestCommandLine(t *testing.T) {
 		"no suite":          {[]string{"run"}, exitProblem, "usage: eval-runner run <suite.yaml>"},
 		"two suites":        {[]string{"run", "a", "b"}, exitProblem, "usage: eval-runner run <suite.yaml>"},
 		"suite is missing":  {[]string{"check", "no-such-file.yaml"}, exitProblem, "no-such-file.yaml"},
-		"check":             {[]string{"check", suite}, exitOK, "verdicts: 2 tasks, 16 solutions"},
+		"check":             {[]string{"check", suite}, exitOK, "verdicts: 2 tasks, 17 solutions"},
 		"unknown task":      {[]string{"run", suite, "--task", "sum,sub"}, exitProblem, `there is no task "sub"`},
 		"no parallelism":    {[]string{"run", suite, "--parallel", "0"}, exitProblem, "must be at least 1"},
 		"unknown option":    {[]string{"run", suite, "--at-once", "2"}, exitProblem, "at-once"},

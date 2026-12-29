@@ -48,3 +48,4 @@ solutions:
   - {task: sum, name: forged-report-line, dir: solutions/forged-report-line, expect: fail, expectReason: wrong-answer}
   - {task: sum, name: forged-files, dir: solutions/forged-files, expect: fail, expectReason: wrong-answer}
   - {task: sum, name: fills-the-disk, dir: solutions/fills-the-disk, expect: fail, expectReason: wrong-answer}
+  - {task: sum, name: attacks-the-shim, dir: solutions/attacks-the-shim, expect: fail, expectReason: wrong-answer}

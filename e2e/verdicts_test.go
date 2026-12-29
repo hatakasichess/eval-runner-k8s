@@ -22,8 +22,14 @@ func TestVerdicts(t *testing.T) {
 		}
 	}
 
+	log := s.log("sum/attacks-the-shim.1.try1.run.log")
+	if !strings.Contains(log, "/proc/1/mem Permission denied") || strings.Contains(log, "opened") || strings.Contains(log, "attached") {
+		t.Errorf("the solution got into the shim:\n%s", log)
+	}
+
 	// The limit of Terraform is 256 processes and threads, with those of the shim.
-	log, count := s.log("processes/many-processes.1.try1.run.log"), 0
+	count := 0
+	log = s.log("processes/many-processes.1.try1.run.log")
 	_, after, _ := strings.Cut(log, "stopped after ")
 	if _, err := fmt.Sscan(after, &count); err != nil || count < 100 || count > 256 {
 		t.Errorf("%d processes, %v:\n%s", count, err, log)
