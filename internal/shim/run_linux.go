@@ -6,8 +6,8 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
-	"path/filepath"
 	"time"
 )
 
@@ -51,39 +51,44 @@ func Run(args []string, log io.Writer) int {
 // saveOutput writes the files for the grader. The solution could write to this folder too, so first everything
 // in it is removed: a file with a wrong name, a link, or simply so much that nothing else fits.
 func saveOutput(folder string, result *execResult) error {
-	entries, err := os.ReadDir(folder)
-	if err != nil {
-		return err
-	}
-	for _, entry := range entries {
-		if err := removeAll(filepath.Join(folder, entry.Name())); err != nil {
-			return err
-		}
-	}
 	summary, err := json.Marshal(RunResult{ExitCode: result.exitCode, DurationMS: result.duration.Milliseconds()})
 	if err != nil {
 		return err
 	}
+	root, err := os.OpenRoot(folder)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	entries, err := fs.ReadDir(root.FS(), ".")
+	if err != nil {
+		return err
+	}
+	for _, entry := range entries {
+		if err := removeAll(root, entry.Name()); err != nil {
+			return err
+		}
+	}
 	return errors.Join(
-		create(filepath.Join(folder, "stdout"), result.stdout),
-		create(filepath.Join(folder, "stderr"), result.stderr),
-		create(filepath.Join(folder, "result.json"), summary),
+		create(root, "stdout", result.stdout),
+		create(root, "stderr", result.stderr),
+		create(root, "result.json", summary),
 	)
 }
 
 // removeAll also removes folders that were made read-only.
-func removeAll(path string) error {
-	_ = filepath.WalkDir(path, func(p string, entry os.DirEntry, err error) error {
+func removeAll(root *os.Root, name string) error {
+	_ = fs.WalkDir(root.FS(), name, func(p string, entry fs.DirEntry, err error) error {
 		if entry != nil && entry.IsDir() {
-			_ = os.Chmod(p, 0o700)
+			_ = root.Chmod(p, 0o700)
 		}
 		return nil
 	})
-	return os.RemoveAll(path)
+	return root.RemoveAll(name)
 }
 
-func create(path string, data []byte) error {
-	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+func create(root *os.Root, name string, data []byte) error {
+	file, err := root.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if err != nil {
 		return err
 	}

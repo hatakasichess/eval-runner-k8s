@@ -14,7 +14,6 @@ import (
 	"io/fs"
 	"os"
 	"path"
-	"path/filepath"
 	"sort"
 )
 
@@ -54,24 +53,26 @@ func Pack(folders map[string]string) ([]byte, error) {
 }
 
 func addFolder(archive *tar.Writer, name, folder string) error {
+	root, err := os.OpenRoot(folder)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	files := root.FS()
 	// WalkDir goes in lexical order, so the archive does not depend on the file system.
-	return filepath.WalkDir(folder, func(file string, entry fs.DirEntry, err error) error {
+	return fs.WalkDir(files, ".", func(file string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		relative, err := filepath.Rel(folder, file)
-		if err != nil {
-			return err
-		}
-		target := path.Join(name, filepath.ToSlash(relative))
+		target := path.Join(name, file)
 		if entry.IsDir() {
 			return archive.WriteHeader(&tar.Header{Typeflag: tar.TypeDir, Name: target + "/", Mode: 0o755})
 		}
 		// A link in a solution could point at a file of this computer.
 		if !entry.Type().IsRegular() {
-			return fmt.Errorf("%s is not a regular file", file)
+			return fmt.Errorf("%s in %s is not a regular file", file, folder)
 		}
-		data, err := os.ReadFile(file)
+		data, err := fs.ReadFile(files, file)
 		if err != nil {
 			return err
 		}
@@ -94,7 +95,13 @@ func Split(data []byte) [][]byte {
 }
 
 // Unpack writes an archive into a folder. Every file is readable for all: the pod does not run as root.
+// The folder is opened as a root, so no name in the archive can leave it.
 func Unpack(source io.Reader, folder string) error {
+	root, err := os.OpenRoot(folder)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
 	zipped, err := gzip.NewReader(source)
 	if err != nil {
 		return err
@@ -109,18 +116,14 @@ func Unpack(source io.Reader, folder string) error {
 		if err != nil {
 			return err
 		}
-		if !filepath.IsLocal(header.Name) {
-			return fmt.Errorf("%q leaves the folder", header.Name)
-		}
-		target := filepath.Join(folder, header.Name)
 		switch header.Typeflag {
 		case tar.TypeDir:
-			err = os.MkdirAll(target, 0o755)
+			err = root.MkdirAll(path.Clean(header.Name), 0o755)
 		case tar.TypeReg:
 			if left -= header.Size; left < 0 {
 				return fmt.Errorf("the files have more than %d bytes", maxUnpacked)
 			}
-			err = writeFile(target, archive)
+			err = writeFile(root, header.Name, archive)
 		default:
 			err = fmt.Errorf("%q is not a regular file", header.Name)
 		}
@@ -130,8 +133,8 @@ func Unpack(source io.Reader, folder string) error {
 	}
 }
 
-func writeFile(target string, source io.Reader) error {
-	file, err := os.OpenFile(target, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+func writeFile(root *os.Root, name string, source io.Reader) error {
+	file, err := root.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if err != nil {
 		return err
 	}
