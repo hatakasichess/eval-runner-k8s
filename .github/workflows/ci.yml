@@ -43,7 +43,6 @@ jobs:
 
   # Every job makes its cluster with "terraform apply" and removes it with "terraform destroy".
   kind:
-    needs: [go, terraform]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

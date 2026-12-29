@@ -62,3 +62,10 @@ demo-water-meter: demo-prepare
 	docker build --provenance=false -t eval-runner-demo-water-meter:dev demo/water-meter/upstream/examples/water-meter/environment
 	kind load docker-image eval-runner-demo-water-meter:dev --name $(CLUSTER)
 	bin/eval-runner run $(BUILD)/water-meter/suite.yaml --as $(RUNNER_USER) --parallel $(DEMO_PARALLEL) --out $(DEMO_OUT)/water-meter
+
+# What the runner itself costs. Only useful on a computer with nothing else to do.
+.PHONY: bench
+bench: build
+	for n in 1 2 4; do \
+	  bin/eval-runner run bench/overhead.yaml --as $(RUNNER_USER) --attempts 12 --parallel $$n --out out/bench/parallel-$$n || exit 1; \
+	done
