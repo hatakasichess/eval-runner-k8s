@@ -12,11 +12,10 @@ A solution that failed must not get a second chance, and a lost pod must not cou
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   suite[suite.yaml] --> runner[eval-runner]
   runner -->|one Job per try| setup
   subgraph pod [Pod]
-    direction LR
     setup["<b>setup</b><br/>checks that the network is closed,<br/>unpacks the files"] --> run
     run["<b>run</b><br/>the solution<br/><i>not trusted</i>"] -->|stdout, stderr, exit code| grade
     grade["<b>grade</b><br/>the grader with<br/>the hidden files"]
