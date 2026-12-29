@@ -31,7 +31,7 @@ func TestCommandLine(t *testing.T) {
 		"check":             {[]string{"check", suite}, exitOK, "verdicts: 2 tasks, 16 solutions"},
 		"unknown task":      {[]string{"run", suite, "--task", "sum,sub"}, exitProblem, `there is no task "sub"`},
 		"no parallelism":    {[]string{"run", suite, "--parallel", "0"}, exitProblem, "must be at least 1"},
-		"unknown option":    {[]string{"run", suite, "--paralel", "2"}, exitProblem, "paralel"},
+		"unknown option":    {[]string{"run", suite, "--at-once", "2"}, exitProblem, "at-once"},
 		"clean has no file": {[]string{"clean", "x"}, exitProblem, "usage: eval-runner clean"},
 	} {
 		t.Run(name, func(t *testing.T) {
