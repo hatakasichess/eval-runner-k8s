@@ -1,0 +1,7 @@
+# A solution that does almost nothing, to see what the runner itself costs. See results/README.md.
+name: overhead
+tasks:
+  - name: sum
+    run: {image: &p "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7", command: [python, -I, /solution/main.py]}
+    grade: {image: *p, command: [python, /grader/grade.py], files: {/grader: ../e2e/testdata/grader}}
+solutions: [{task: sum, name: valid, dir: ../e2e/testdata/solutions/valid, expect: pass}]
