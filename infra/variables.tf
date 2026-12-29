@@ -25,7 +25,7 @@ variable "kubeconfig_path" {
 variable "max_pods" {
   description = "Most pods at the same time. The hard limit behind the option --parallel of the runner."
   type        = number
-  default     = 8
+  default     = 12
 
   validation {
     condition     = var.max_pods >= 1 && var.max_pods <= 50
