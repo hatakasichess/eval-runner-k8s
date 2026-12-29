@@ -1,0 +1,35 @@
+version: "2"
+
+run:
+  build-tags: [e2e]
+
+linters:
+  enable:
+    - bodyclose
+    - copyloopvar
+    - errorlint
+    - gosec
+    - misspell
+    - nolintlint
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+    gosec:
+      # The program starts the commands and opens the files that its user names: that is its purpose. The files
+      # it writes are results and logs for everybody. errcheck already looks for forgotten errors.
+      excludes: [G104, G204, G301, G302, G304, G306, G703, G704]
+  exclusions:
+    presets: [std-error-handling]
+    rules:
+      # Tests start programs and write files with names that they made themselves.
+      - path: _test\.go
+        linters: [gosec, errcheck]
+
+formatters:
+  enable: [gofmt]

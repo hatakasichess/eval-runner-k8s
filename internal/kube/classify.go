@@ -119,7 +119,7 @@ func lost(pod *corev1.Pod) *Outcome {
 	if pod.DeletionTimestamp != nil {
 		return infra("pod-deleted", "the pod was deleted from outside")
 	}
-	if pod.Status.Phase == corev1.PodUnknown || pod.Status.Reason == "NodeLost" {
+	if pod.Status.Reason == "NodeLost" {
 		return infra("node-lost", pod.Status.Message)
 	}
 	return nil
